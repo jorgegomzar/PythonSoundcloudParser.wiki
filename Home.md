@@ -8,3 +8,15 @@ En esta sección hablaremos de las librerias de python importadas al inicio del 
   * El color del fondo del texto: `print(Back.[COLOR] + cadena)`
   * El estilo de la letra: `print(Style.[ESTILO] + cadena)`
 
+## Primera parte
+`os.system('dir /b "' + ruta + '" > archivos.txt')
+archivo = open('archivos.txt', 'r')
+for x in range(1, 100):
+	linea = archivo.readline()
+	if linea == '':
+		break
+	listado.insert((x-1), linea.rstrip('\n'))
+archivo.close()
+os.system('del archivos.txt')`
+Primero pedimos al usuario que introduzca la ruta completa de la ubicación de las canciones. Con la ruta ejecutamos el siguiente comando de Windows: `os.system('dir /b "' + ruta + '" > archivos.txt')` que nos permite exportar en un fichero llamado **archivos.txt** todos los nombres de los ficheros en dicha ruta.
+A continuación leemos el fichero **archivos.txt** y guardamos en una lista cada línea del fichero. Cuando ya se han almacenado todos los nombres en la lista cerramos el fichero.
