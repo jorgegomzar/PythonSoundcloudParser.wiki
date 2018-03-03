@@ -20,3 +20,18 @@ En esta sección hablaremos de las librerias de python importadas al inicio del 
 `os.system('del archivos.txt')`
 Primero pedimos al usuario que introduzca la ruta completa de la ubicación de las canciones. Con la ruta ejecutamos el siguiente comando de Windows: `os.system('dir /b "' + ruta + '" > archivos.txt')` que nos permite exportar en un fichero llamado **archivos.txt** todos los nombres de los ficheros en dicha ruta.
 A continuación leemos el fichero **archivos.txt** y guardamos en una lista cada línea del fichero. Cuando ya se han almacenado todos los nombres en la lista cerramos el fichero.
+
+## Segunda parte
+`for x in range(0, len(listado)):`
+`	nuevaLinea = ''`
+`	pos = 0`
+`	linea = listado[x]`
+`	for i in linea:`
+`		if i == '_':`
+`			break`
+`		pos = pos + 1`
+`		nuevaLinea = (nuevaLinea + i)`
+`	nuevaLinea = (nuevaLinea + '.mp3')`
+`	print('+', nuevaLinea)`
+`	nuevoListado.insert((x), nuevaLinea)`
+Ahora modificamos los nombres de la lista para eliminar el identificador de Soundcloud.
