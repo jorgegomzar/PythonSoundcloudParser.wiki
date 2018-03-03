@@ -4,7 +4,7 @@ Al igual que SoundcloudParser, este script nació de la necesidad de parsear los
 En esta sección hablaremos de las librerias de python importadas al inicio del script y de su por qué. 
 * La libreria **os** añade funcionalidades para ejecutar comandos a nivel del sistema operativo, con un simple `os.system([comando])` podemos ejecutar desde el script dicho comando.
 * La libreria **colorama** añade funcionalidades para colorear la interfaz de la consola de comandos. Podemos editar:
-* * El color de la letra: `print(Fore.[COLOR] + cadena)`
-* * El color del fondo del texto: `print(Back.[COLOR] + cadena)`
-* * El estilo de la letra: `print(Style.[ESTILO] + cadena)`
+  * El color de la letra: `print(Fore.[COLOR] + cadena)`
+  * El color del fondo del texto: `print(Back.[COLOR] + cadena)`
+  * El estilo de la letra: `print(Style.[ESTILO] + cadena)`
 
