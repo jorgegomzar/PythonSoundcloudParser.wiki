@@ -34,4 +34,4 @@ A continuación leemos el fichero **archivos.txt** y guardamos en una lista cada
 `	nuevaLinea = (nuevaLinea + '.mp3')`
 `	print('+', nuevaLinea)`
 `	nuevoListado.insert((x), nuevaLinea)`
-Ahora modificamos los nombres de la lista para eliminar el identificador de Soundcloud.
+Ahora modificamos los nombres de la lista para eliminar el identificador de Soundcloud. Por cada nombre, concatenamos en **nuevaLinea** cada letra del nombre hasta el inicio del identificador '_'. Concatenamos también en la misma cadena lo que pone tras el identificador (_en la versión parser2vic.py esto último no se hace_).
