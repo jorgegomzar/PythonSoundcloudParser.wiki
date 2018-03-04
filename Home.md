@@ -22,19 +22,34 @@ Primero pedimos al usuario que introduzca la ruta completa de la ubicación de l
 A continuación leemos el fichero **archivos.txt** y guardamos en una lista cada línea del fichero. Cuando ya se han almacenado todos los nombres en la lista cerramos el fichero.
 
 ## Segunda parte
-`for x in range(0, len(listado)):`
-`	nuevaLinea = ''`
-`	pos = 0`
-`	linea = listado[x]`
-`	for i in linea:`
-`		if i == '_':`
-`			break`
-`		pos = pos + 1`
-`		nuevaLinea = (nuevaLinea + i)`
-`	nuevaLinea = (nuevaLinea + '.mp3')`
-`	print('+', nuevaLinea)`
-`	nuevoListado.insert((x), nuevaLinea)`
-Ahora modificamos los nombres de la lista para eliminar el identificador de Soundcloud. Por cada nombre, concatenamos en **nuevaLinea** cada letra del nombre hasta el inicio del identificador '_'. Concatenamos también en la misma cadena lo que pone tras el identificador (_en la versión parser2vic.py esto último no se hace_).
+`for x in range(0, len(listado)):
+	nuevaLinea = ''
+	posible = 0
+	spam = ''
+	linea = listado[x]
+	for i in linea:
+		if i == '_':
+			break
+		if i == '(':
+			posible = 1
+		if posible == 1:
+			spam = spam + i
+		nuevaLinea = (nuevaLinea + i)
+		if i == ')':
+			if 'FREE' in spam:
+				print(nuevaLinea)
+				nuevaLinea = nuevaLinea.strip(spam)
+				print(nuevaLinea)
+				print(spam)
+			if 'OUT NOW' in spam:
+				nuevaLinea = nuevaLinea.strip(spam)
+			posible = 0
+			spam = ''
+	nuevaLinea = (nuevaLinea + '.mp3')
+	print('+', nuevaLinea)
+	nuevoListado.insert((x), nuevaLinea)`
+
+Ahora modificamos los nombres de la lista para eliminar el identificador de Soundcloud. Por cada nombre, concatenamos en **nuevaLinea** cada letra del nombre hasta el inicio del identificador '_'. Concatenamos también en la misma cadena lo que pone tras el identificador (_en la versión parser2vic.py esto último no se hace_). **Edit:** añadido código para eliminar contenidos como _(OUT NOW)_ o _(FREE DOWNLOAD)_.
 
 ## Tercera parte
 `for x in range(0, len(nuevoListado)):
