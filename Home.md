@@ -35,3 +35,8 @@ A continuación leemos el fichero **archivos.txt** y guardamos en una lista cada
 `	print('+', nuevaLinea)`
 `	nuevoListado.insert((x), nuevaLinea)`
 Ahora modificamos los nombres de la lista para eliminar el identificador de Soundcloud. Por cada nombre, concatenamos en **nuevaLinea** cada letra del nombre hasta el inicio del identificador '_'. Concatenamos también en la misma cadena lo que pone tras el identificador (_en la versión parser2vic.py esto último no se hace_).
+
+## Tercera parte
+`for x in range(0, len(nuevoListado)):
+	os.system('rename "' + ruta + '\\' + listado[x] + '" "' + nuevoListado[x] + '"')`
+En esta parte simplemente tenemos que formar el comando para que Windows cambie el nombre anterior por el nuevo parseado.
